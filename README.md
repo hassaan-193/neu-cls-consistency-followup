@@ -26,6 +26,12 @@ To rerun it: `pip install notebook`, then `jupyter notebook notebooks/results.ip
 
 ## How to run and test (Windows PowerShell)
 
+### Get the project
+
+On the GitHub page click **Code**, then **Download ZIP** (about 1.3 GB, trained models included), and
+unzip it. Open PowerShell in the folder that contains this README. Keep about 8 GB of disk space free
+for the project and the Python packages.
+
 ### 1. Install
 
 Needs Python 3.13. No GPU is needed for testing.
@@ -109,7 +115,8 @@ GPU numbers are possible.
 
 ## Train again from scratch (GPU needed)
 
-Install the CUDA build of torch from pytorch.org, move `results\` aside, then:
+Install the CUDA build of torch from pytorch.org, move both `results\` and `runs\` aside (otherwise the finished runs are
+skipped), then:
 
 ```powershell
 python -m neu.run_all A
