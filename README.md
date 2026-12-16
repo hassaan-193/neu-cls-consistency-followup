@@ -71,11 +71,10 @@ Expected: `1800 images verified`. The script compares every image with the check
 Please cite: K. Song and Y. Yan, "A noise robust method based on completed local binary patterns for
 hot-rolled steel strip surface defects," Applied Surface Science, vol. 285, pp. 858-864, 2013.
 
-### 4. Add the trained models
+### 4. Trained models
 
-The models are too large for the Git repository. Copy the run folders into `runs\`, so that each
-folder has `best.pt` and `meta.json`, for example `runs\A_s42_91121ff2\best.pt`.
-Do not rename the folders.
+The 15 models used for the test results are in `runs\` (`best.pt` and `meta.json` in each folder),
+so there is nothing extra to download. Do not rename the folders.
 
 | Condition | Seed 42 | Seed 43 | Seed 44 |
 |---|---|---|---|
@@ -124,29 +123,6 @@ python -m neu.figures
 
 This is 27 runs of 30 epochs. `notebooks/kaggle_run.ipynb` runs the same steps on Kaggle.
 The data split in `manifests/split.csv` is frozen; do not regenerate it.
-
-## Upload to GitHub
-
-Create an empty repository on github.com, then in this folder:
-
-```powershell
-git init -b main
-```
-```powershell
-git add .
-```
-```powershell
-git commit -m "NEU-CLS consistency project"
-```
-```powershell
-git remote add origin https://github.com/USER/REPO.git
-```
-```powershell
-git push -u origin main
-```
-
-`.gitignore` keeps the data, models and virtual environment out. To share the models, zip the
-`runs` folder and attach it to a GitHub Release (limit 2 GB per file).
 
 ## Limitations
 
