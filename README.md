@@ -101,6 +101,15 @@ It prints the six classes with their probabilities. File prefixes give the true 
 For a fair check use images marked `test` in `manifests\split.csv`; the others were seen in training
 or validation.
 
+### Test by clicking (no commands per image)
+
+```powershell
+python app.py
+```
+
+A window opens. Press **Choose image** to see the predicted defect and the probability of each class
+(model D, seed 42).
+
 ### 6. Reproduce the test-set results (needs all 15 models)
 
 ```powershell
