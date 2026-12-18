@@ -1,7 +1,7 @@
-# Follow-up experiment: B against C with more seeds
+# Seed study: B against C with more seeds
 
 Written on 17 December 2026, after the first experiment's test results had been seen and before any
-follow-up model was trained.
+model of this study was trained.
 
 ## Question
 Does the consistency loss (C) give a higher noise macro-F1 than paired views alone (B)?
@@ -19,11 +19,11 @@ The first experiment used 3 seeds. C minus B ranged from -0.126 to +0.091, too w
 - All 20 seeds are reported, whatever the result. No seeds are added after looking at the result.
 
 ## Limits
-- The test images are the same as in the first experiment, so this is a follow-up, not an independent test.
+- The test images are the same as in the first experiment, so this is a second experiment, not an independent test.
 - 20 seeds can detect a difference of roughly 0.07. A smaller one may be missed.
 
 ## Run (GPU)
 ```
-python followup.py --delete-weights --set data.root=PATH/TO/NEU-CLS
+python seed_study.py --delete-weights --set data.root=PATH/TO/NEU-CLS
 ```
 40 training runs, roughly 6 hours on a Kaggle T4. Run the same command again to resume.

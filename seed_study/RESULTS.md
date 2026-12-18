@@ -1,4 +1,4 @@
-# Follow-up result: B against C, seeds 45 to 64
+# Seed study result: B against C, seeds 45 to 64
 
 Rules were fixed in [PLAN.md](PLAN.md) before training. Same test images as the first experiment.
 

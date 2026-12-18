@@ -1,7 +1,7 @@
-"""Follow-up experiment: B against C on new seeds. The rules are fixed in followup/PLAN.md.
+"""Seed study: B against C on 20 new seeds. The rules are fixed in seed_study/PLAN.md.
 
-    python followup.py                    # train, predict and compare seeds 45-64 (GPU)
-    python followup.py --delete-weights   # same, removing each model once it has been tested
+    python seed_study.py                  # train, predict and compare seeds 45-64 (GPU)
+    python seed_study.py --delete-weights # same, removing each model once it has been tested
 """
 import argparse
 
@@ -22,7 +22,7 @@ T_95 = {3: 4.303, 10: 2.262, 20: 2.093, 40: 2.023}   # two-sided t value by numb
 
 def test_scores(cfg, run, views, y):
     """Clean and noise macro-F1 of one finished run, saved so a restart does not repeat it."""
-    out = run / "followup.json"
+    out = run / "seed_study.json"
     if not out.exists():
         model, _, device = load_run(run)
         f1 = {v: float(scores(confusion(y, logits(model, imgs, device).argmax(1)))["macro_f1"])
@@ -58,7 +58,7 @@ def main(cfg, seeds, delete_weights):
             result.update(ci95=[low, high], verdict="C is better" if low > 0 else
                           "C is worse" if high < 0 else "no evidence of a difference")
             print(f"mean C-B {diff.mean():+.3f}, 95% interval [{low:+.3f}, {high:+.3f}]: {result['verdict']}")
-        save_json(ROOT / "followup" / "result.json", result)
+        save_json(ROOT / "seed_study" / "result.json", result)
 
 
 if __name__ == "__main__":
