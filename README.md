@@ -24,10 +24,10 @@ rolled-in scale, scratches.
 [`notebooks/results.ipynb`](notebooks/results.ipynb) shows all tables, plots and a demo with saved outputs, so it can be read without running anything.
 To rerun it: `pip install notebook`, then `jupyter notebook notebooks/results.ipynb`.
 
-## Follow-up with 20 new seeds
+## Seed study with 20 new seeds
 
 C minus B in noise macro-F1 was +0.030 (95% interval -0.012 to +0.072):
-no evidence of a difference. Details in [`followup/RESULTS.md`](followup/RESULTS.md).
+no evidence of a difference. Details in [`seed_study/RESULTS.md`](seed_study/RESULTS.md); comparison with the Part 1 plan in [`PART1_COMPARISON.md`](PART1_COMPARISON.md).
 
 ## How to run and test (Windows PowerShell)
 
@@ -86,8 +86,8 @@ hot-rolled steel strip surface defects," Applied Surface Science, vol. 285, pp. 
 
 The 15 models used for the test results are in `runs\` (`best.pt` and `meta.json` in each folder),
 so there is nothing extra to download. Do not rename the folders.
-The follow-up's B and C models for seed 45 are included too (`B_s45_c0660383`,
-`C_lam0.5_s45_877e7fcd`); the other follow-up models were removed after testing to save space.
+The seed study's B and C models for seed 45 are included too (`B_s45_c0660383`,
+`C_lam0.5_s45_877e7fcd`); the other seed-study models were removed after testing to save space.
 
 | Condition | Seed 42 | Seed 43 | Seed 44 |
 |---|---|---|---|
